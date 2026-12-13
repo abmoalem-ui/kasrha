@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمون کلی ریاضی – پایه ششم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4fb;--card:#fff;--tx:#12304a;--mut:#5a7086;--bd:#d3e0ee;--pri:#1f6fb5;--pri2:#1f6fb5;--ok:#12a05c;--okb:#e2f7ec;--no:#d93a49;--nob:#fdeaec;--hero:#123c66;--hero2:#1f6fb5;--sh:0 6px 18px rgba(18,60,102,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1824;--card:#14263a;--tx:#e6eef6;--mut:#9fb4c8;--bd:#25405a;--pri:#6cb6f2;--ok:#4fd48b;--okb:#13382a;--no:#ff7b88;--nob:#43202a;--hero:#0a2038;--hero2:#123c66;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d1824;--card:#14263a;--tx:#e6eef6;--mut:#9fb4c8;--bd:#25405a;--pri:#6cb6f2;--ok:#4fd48b;--okb:#13382a;--no:#ff7b88;--nob:#43202a;--hero:#0a2038;--hero2:#123c66;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--pri) 14%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px;color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;min-height:100%}
+.topbar{position:fixed;top:0;left:0;right:0;height:5px;z-index:50;background:rgba(0,0,0,.12)}
+.topbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3d98b,#5ec8ff);transition:width .5s}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--hero2),var(--hero) 70%);color:#fff;text-align:center;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 64px;border-radius:0 0 34px 34px}
+.orn{position:absolute;inset:0;font-size:3.6rem;font-weight:800;line-height:1.25;letter-spacing:.35em;word-spacing:.3em;opacity:.07;overflow:hidden;pointer-events:none;padding:6px;text-align:justify}
+.hero>*:not(.orn){position:relative}
+.sch{margin:0;font-size:.98rem;opacity:.92;letter-spacing:.3px}
+.sch::after{content:"✦  ✦  ✦";display:block;font-size:.7rem;color:#f3d98b;letter-spacing:6px;margin-top:2px}
+.hero h1{margin:10px auto 14px;font-size:1.45rem;line-height:1.75;max-width:640px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#f3d98b;color:#4a3a05;padding:5px 20px;border-radius:99px;font-size:.95rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.chip::before{content:"✏️";font-size:.95rem}
+.wrap{max-width:760px;margin:-38px auto 0;padding:0 14px 32px;position:relative}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.card.q{border-right:6px solid var(--sc,var(--pri));animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.info{display:grid;grid-template-columns:1fr;gap:14px;border-top:5px solid var(--pri)}
+.info label{display:block;font-size:.82rem;color:var(--mut);font-weight:700}
+.info input{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);outline:0;transition:.15s}
+.info input:focus{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:16px;padding:8px;text-align:center;background:var(--bg)}
+.tile small{display:block;font-size:.76rem;color:var(--mut)}
+.tile b{font-size:1.6rem;line-height:1.4}
+.tile.g{background:var(--okb)}.tile.g b{color:var(--ok)}
+.tile.r{background:var(--nob)}.tile.r b{color:var(--no)}
+.tile.p{background:color-mix(in srgb,var(--pri) 12%,transparent)}.tile.p b{color:var(--pri)}
+.prog{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3a712,var(--pri));border-radius:99px;transition:width .5s}
+h2.sec{display:flex;align-items:center;gap:10px;margin:30px 0 4px;font-size:1.08rem;color:#fff;background:var(--sc,var(--pri));border-radius:16px;padding:9px 16px;box-shadow:var(--sh)}
+h2.sec small{background:rgba(255,255,255,.25);border-radius:99px;padding:0 12px;font-size:.78rem;font-weight:700}
+.q h3{margin:0 0 12px;font-size:1.05rem;display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:12px;background:var(--sc,var(--pri));color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;margin-top:2px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:.97rem;padding:10px 16px;margin:8px 0;border:2px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--sc,var(--pri));transform:translateX(-4px);background:color-mix(in srgb,var(--sc,var(--pri)) 8%,var(--bg))}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.blank{font:inherit;width:150px;padding:3px 10px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);text-align:center;outline:0;transition:.15s}
+.blank:focus{border-color:var(--sc,var(--pri));box-shadow:0 0 0 4px color-mix(in srgb,var(--sc,var(--pri)) 18%,transparent)}
+.blank:disabled{opacity:.9}
+.blank.ok{background:var(--okb);border-color:var(--ok)}.blank.no{background:var(--nob);border-color:var(--no)}
+.btn{font:inherit;padding:9px 24px;border:0;border-radius:14px;background:var(--sc,var(--pri));color:#fff;cursor:pointer;margin-top:8px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:.1s}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.5;box-shadow:none}.btn.sec{background:var(--mut)}
+.fb{margin-top:6px;font-size:.9rem}.okc{color:var(--ok)}.noc{color:var(--no)}
+.flash{display:flex;align-items:center;gap:14px;margin:10px 0;flex-wrap:wrap}
+.flash .btn{margin-top:0}
+.fw{min-width:190px;text-align:center;font-size:1.9rem;font-weight:800;padding:10px 20px;border-radius:16px;border:2px dashed var(--bd);color:var(--mut);background:var(--bg);letter-spacing:4px;transition:.2s}
+.fw.on{color:var(--sc,var(--pri));border:2px solid var(--sc,var(--pri));letter-spacing:0;background:var(--card);box-shadow:0 0 0 6px color-mix(in srgb,var(--sc,var(--pri)) 18%,transparent)}
+.fnote{font-size:.86rem;color:var(--mut);margin:0 0 4px}
+.final{text-align:center;font-size:1.1rem;display:none;background:linear-gradient(160deg,var(--hero2),var(--hero));color:#fff;border:0;border-radius:22px;padding:24px}
+.final .big{font-size:2.6rem;font-weight:800;color:#f3d98b}
+@media (prefers-reduced-motion:reduce){.card.q,.opt.no{animation:none}.topbar i,.prog i{transition:none}}
+@media (max-width:480px){.orn{font-size:2.6rem}.hero h1{font-size:1.2rem}.blank{width:130px}}
+</style>
+</head>
+<body>
+<div class="topbar"><i id="pb2"></i></div>
+<div class="hero"><div class="orn" aria-hidden="true">۱۲۳٬۴۵۶ ÷ ۲ ۵ ۳ ۶ ۹ −۵ +۳ ۴۷٬۲۵۸ ۰ ۹۰۰٬۰۹۰ ÷ ۲ ۵ ۳ ۶ ۹ +۷ −۲ ۳۴٬۵۶۷ ۱۸ ۴۵ −۹ ۶٬۰۴۰ ÷ ۲ ۵ ۳ ۶ ۹ −۱ +۴ ۲۵٬۰۰۰ ۵۴ ۷۲</div><p class="sch">آموزش و پرورش توکهور و هشت بندی</p><h1>آزمون کلی ریاضی – پایه ششم</h1><span class="chip">معلم: بهرامی نژاد</span></div>
+<div class="wrap">
+<div class="card info">
+<div><label>نام و نام خانوادگی دانش‌آموز</label><input id="name" placeholder="نام خود را بنویسید"></div>
+<div class="stats">
+<div class="tile g"><small>پاسخ صحیح</small><b id="c">۰</b></div>
+<div class="tile r"><small>پاسخ غلط</small><b id="w">۰</b></div>
+<div class="tile p"><small>امتیاز از ۲۰</small><b id="s">۰</b></div>
+</div>
+<div class="prog"><i id="pb"></i></div>
+</div>
+
+<div id="qs"></div>
+<div class="card final" id="final"></div>
+<div style="text-align:center"><button class="btn sec" onclick="location.reload()">شروع دوباره</button></div>
+</div>
+
+<script>
+const Q=[
+ {
+  "sec": "الف: عددنویسی و ارزش مکانی",
+  "t": "«سی و دو میلیون و پانصد و هشت هزار و چهارصد و هفت» را به رقم بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "32508407"
+    ],
+    "h": "۳۲٬۵۰۸٬۴۰۷"
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "«پنج میلیون و نود هزار و دو» را به رقم بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "5090002"
+    ],
+    "h": "۵٬۰۹۰٬۰۰۲"
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عدد ۶٬۰۴۰٬۳۰۵ را با حروف بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "ششمیلیونوچهلهزاروسیصدوپنج"
+    ],
+    "h": "شش میلیون و چهل هزار و سیصد و پنج"
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عدد ۹۰۰٬۰۹۰ را با حروف بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "نهصدهزارونود"
+    ],
+    "h": "نهصد هزار و نود"
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "در عدد ۴۷٬۲۵۸٬۱۳۶ به پرسش‌های زیر پاسخ دهید.",
+  "blanks": [
+   {
+    "p": "الف) رقمِ ده میلیون چیست؟",
+    "s": "",
+    "ans": [
+     "4"
+    ],
+    "h": "۴"
+   },
+   {
+    "p": "ب) ارزش رقم ۵ چیست؟",
+    "s": "",
+    "ans": [
+     "50000"
+    ],
+    "h": "۵۰٬۰۰۰"
+   },
+   {
+    "p": "ج) رقم ۷ در کدام مرتبه است؟",
+    "s": "",
+    "ans": [
+     "میلیون"
+    ],
+    "h": "میلیون"
+   },
+   {
+    "p": "د) ارزش رقم ۲ چیست؟",
+    "s": "",
+    "ans": [
+     "200000"
+    ],
+    "h": "۲۰۰٬۰۰۰"
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام عدد از بقیه بزرگ‌تر است؟",
+  "a": "۹٬۸۷۸٬۵۳۴",
+  "w": [
+   "۹٬۸۷۶٬۵۴۳",
+   "۹٬۸۷۶٬۵۳۴",
+   "۹٬۸۷۷٬۹۹۹"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عدد ۳۴٬۵۶۷٬۸۹۱ را به نزدیک‌ترین میلیون گرد کنید.",
+  "a": "۳۵٬۰۰۰٬۰۰۰",
+  "w": [
+   "۳۴٬۰۰۰٬۰۰۰",
+   "۳۴٬۶۰۰٬۰۰۰",
+   "۳۰٬۰۰۰٬۰۰۰"
+  ]
+ },
+ {
+  "sec": "ب: بخش‌پذیری (۲، ۵، ۳، ۹، ۶)",
+  "t": "کدام عدد هم بر ⁦۲⁩ و هم بر ⁦۵⁩ بخش‌پذیر است؟",
+  "a": "⁦۸۶۰⁩",
+  "w": [
+   "⁦۸۶۵⁩",
+   "⁦۸۶۴⁩",
+   "⁦۸۶۷⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عدد ⁦۱⁩٬⁦۲۴۵⁩ بر ⁦۵⁩ بخش‌پذیر است.",
+  "a": "درست",
+  "w": [
+   "نادرست"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام عدد بر ⁦۳⁩ بخش‌پذیر است؟",
+  "a": "⁦۵۱۶⁩",
+  "w": [
+   "⁦۵۱۷⁩",
+   "⁦۵۱۴⁩",
+   "⁦۵۲۰⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام عدد بر ⁦۹⁩ بخش‌پذیر است؟",
+  "a": "⁦۳۱۵⁩",
+  "w": [
+   "⁦۳۱۶⁩",
+   "⁦۳۱۸⁩",
+   "⁦۳۲۰⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عدد ⁦۴۷۱⁩ بر ⁦۳⁩ بخش‌پذیر است.",
+  "a": "درست",
+  "w": [
+   "نادرست"
+  ]
+ },
+ {
+  "sec": null,
+  "f": null,
+  "t": "چه رقمی را باید به جای ⁦□⁩ بگذاریم تا عدد ⁦۶□۵⁩ بر ⁦۹⁩ بخش‌پذیر شود؟",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "7"
+    ],
+    "h": "⁦۷⁩",
+    "o": [
+     "⁦۷⁩"
+    ]
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "یک عدد وقتی بر ⁦۶⁩ بخش‌پذیر است که …",
+  "a": "هم بر ⁦۲⁩ و هم بر ⁦۳⁩ بخش‌پذیر باشد",
+  "w": [
+   "هم بر ⁦۲⁩ و هم بر ⁦۵⁩ بخش‌پذیر باشد",
+   "رقم یکان آن ⁦۶⁩ باشد",
+   "هم بر ⁦۳⁩ و هم بر ⁦۹⁩ بخش‌پذیر باشد"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام عدد بر ⁦۶⁩ بخش‌پذیر است؟",
+  "a": "⁦۱۰۲⁩",
+  "w": [
+   "⁦۱۰۵⁩",
+   "⁦۱۰۴⁩",
+   "⁦۱۰۱⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "f": null,
+  "t": "کوچک‌ترین عدد دورقمی که بر ⁦۶⁩ بخش‌پذیر است، چه عددی است؟",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "12"
+    ],
+    "h": "⁦۱۲⁩",
+    "o": [
+     "⁦۱۲⁩"
+    ]
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام عدد بر ⁦۳⁩ بخش‌پذیر است ولی بر ⁦۶⁩ بخش‌پذیر نیست؟",
+  "a": "⁦۲۷⁩",
+  "w": [
+   "⁦۲۴⁩",
+   "⁦۱۸⁩",
+   "⁦۳۰⁩"
+  ]
+ },
+ {
+  "sec": "ج: عددهای صحیح",
+  "t": "کدام عدد از بقیه کوچک‌تر است؟",
+  "a": "⁦−۹⁩",
+  "w": [
+   "⁦−۲⁩",
+   "⁦۰⁩",
+   "⁦۳⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "f": null,
+  "t": "حاصل ⁦۲ − ۹⁩ را بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "-7"
+    ],
+    "h": "⁦−۷⁩",
+    "o": [
+     "⁦−۷⁩"
+    ]
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "f": null,
+  "t": "حاصل ⁦(−۳) + (−۵)⁩ را بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "-8"
+    ],
+    "h": "⁦−۸⁩",
+    "o": [
+     "⁦−۸⁩"
+    ]
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "f": null,
+  "t": "حاصل ⁦(−۵) + ۸⁩ را بنویسید.",
+  "blanks": [
+   {
+    "p": "",
+    "s": "",
+    "ans": [
+     "3"
+    ],
+    "h": "⁦۳⁩",
+    "o": [
+     "⁦۳⁩"
+    ]
+   }
+  ]
+ },
+ {
+  "sec": null,
+  "t": "کدام نابرابری درست است؟",
+  "a": "⁦−۶ < −۱⁩",
+  "w": [
+   "⁦−۶ > −۱⁩",
+   "⁦۰ < −۲⁩",
+   "⁦−۳ > ۴⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "عددهای ⁦۳ ، −۵ ، ۰ ، −۲⁩ را از کوچک به بزرگ مرتب کنید.",
+  "a": "⁦−۵ ، −۲ ، ۰ ، ۳⁩",
+  "w": [
+   "⁦−۲ ، −۵ ، ۰ ، ۳⁩",
+   "⁦۳ ، ۰ ، −۲ ، −۵⁩",
+   "⁦۰ ، ۳ ، −۲ ، −۵⁩"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "قرینهٔ عدد ⁦۷⁩ کدام است؟",
+  "a": "⁦−۷⁩",
+  "w": [
+   "⁦۷⁩",
+   "⁦۰⁩",
+   "⁦−۱⁩"
+  ]
+ },
+ {
+  "sec": "د: مسئله",
+  "t": "دمای هوا صبح ⁦−۲⁩ درجه بود و تا ظهر ⁦۶⁩ درجه بالاتر رفت. دمای ظهر چند درجه است؟",
+  "a": "⁦۴⁩ درجه",
+  "w": [
+   "⁦−۴⁩ درجه",
+   "⁦۸⁩ درجه",
+   "⁦−۸⁩ درجه"
+  ]
+ },
+ {
+  "sec": null,
+  "t": "⁦۲۴۰⁩ دانش‌آموز را می‌خواهیم در گروه‌های ⁦۶⁩ نفره تقسیم کنیم. آیا نفر اضافه می‌ماند؟",
+  "a": "نه، چون ⁦۲۴۰⁩ بر ⁦۲⁩ و ⁦۳⁩ بخش‌پذیر است، پس بر ⁦۶⁩ بخش‌پذیر است",
+  "w": [
+   "بله، چون ⁦۲۴۰⁩ بر ⁦۹⁩ بخش‌پذیر نیست",
+   "بله، چون رقم یکان آن صفر است",
+   "نه، چون ⁦۲۴۰⁩ بر ⁦۵⁩ بخش‌پذیر است"
+  ]
+ }
+];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const D="۰۱۲۳۴۵۶۷۸۹",AD="٠١٢٣٤٥٦٧٨٩";
+const norm=s=>s.replace(/[۰-۹]/g,d=>D.indexOf(d)).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٬,]/g,"").replace(/[\u200c\s\u064b-\u0652\u2066-\u2069]/g,"").replace(/[\u2212\u2013\u2010\u2011]/g,"-").replace(/منفی/g,"-").replace(/^\+/,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[.،]/g,"");
+let C=0,W=0,TOTAL=0,done=0;
+Q.forEach(q=>TOTAL+=q.blanks?q.blanks.length:1);
+const box=document.getElementById("qs");
+function upd(){
+ pb.style.width=pb2.style.width=((C+W)/TOTAL*100)+"%";c.textContent=fa(C);w.textContent=fa(W);
+ s.textContent=fa((C/TOTAL*20).toFixed(2).replace(/\.?0+$/,""));
+ if(C+W===TOTAL){const sc=(C/TOTAL*20).toFixed(2).replace(/\.?0+$/,"");
+  const f=document.getElementById("final");f.style.display="block";
+  f.innerHTML=`<div class="big">${fa(sc)} از ۲۰</div><b>${name.value||"دانش‌آموز عزیز"}</b>، تمرین تمام شد!<br>پاسخ صحیح: ${fa(C)} | پاسخ غلط: ${fa(W)} <br>${C/TOTAL>=.85?"🌟 آفرین!":C/TOTAL>=.5?"👍 خوب بود!":"💪 دوباره تلاش کن!"}`;
+  f.scrollIntoView({behavior:"smooth"});}
+}
+const COL=["#e4572e","#1c9a9f","#7a5cc9","#3f9e4d"];let si=-1;
+Q.forEach((q,i)=>{
+ if(q.sec){si++;const h=document.createElement("h2");h.className="sec";h.style.setProperty("--sc",COL[si%4]);const pr=q.sec.split(":");h.innerHTML=`<small>${pr[0]}</small><span>${(pr[1]||"").trim()}</span>`;box.appendChild(h)}
+ const d=document.createElement("div");d.className="card q";d.style.setProperty("--sc",COL[Math.max(si,0)%4]);
+ d.innerHTML=`<h3><span class="num">${fa(i+1)}</span><span>${q.t}</span></h3>`;
+ if(q.blanks){
+  if(q.f){
+   const fx=document.createElement("div");fx.className="flash";
+   fx.innerHTML='<div class="fw">؟ ؟ ؟</div><button class="btn" type="button">👁 نمایش کلمه (یک ثانیه)</button>';
+   const fw=fx.querySelector(".fw"),fbtn=fx.querySelector("button");
+   fbtn.onclick=()=>{
+    fbtn.disabled=true;fw.textContent=q.f;fw.classList.add("on");
+    setTimeout(()=>{fw.textContent="• • •";fw.classList.remove("on");fbtn.textContent="کلمه پنهان شد";
+     const i0=d.querySelector("#b0");i0.disabled=false;i0.focus()},1000);
+   };
+   const nt=document.createElement("p");nt.className="fnote";nt.textContent="کلمه فقط یک بار و فقط یک ثانیه نمایش داده می‌شود. دقت کنید!";
+   d.append(nt,fx);
+  }
+  q.blanks.forEach((b,j)=>{
+   const p=document.createElement("p");
+   p.innerHTML=`${b.p} <input class="blank" id="b${j}"${q.f?" disabled":""}> ${b.s}`;
+   d.appendChild(p);
+  });
+  const btn=document.createElement("button");btn.className="btn";btn.textContent="بررسی پاسخ‌ها";
+  const fb=document.createElement("div");fb.className="fb";
+  btn.onclick=()=>{
+   let miss=false;
+   q.blanks.forEach((b,j)=>{if(!norm(d.querySelector("#b"+j).value))miss=true});
+   if(miss){fb.textContent="لطفاً همه‌ی جاهای خالی را پر کنید.";return}
+   const bad=[];
+   q.blanks.forEach((b,j)=>{
+    const inp=d.querySelector("#b"+j),ok=b.ans.includes(norm(inp.value));
+    inp.disabled=true;inp.className="blank "+(ok?"ok":"no");
+    if(ok)C++;else{W++;bad.push(`${b.p?b.p+" ":""}${(b.o||[b.h]).join("، ")}`)}
+   });
+   btn.disabled=true;
+   fb.innerHTML=bad.length?`<span class="noc">❌ پاسخ نادرست است. پاسخ درست: ${bad.join(" | ")}</span>`:'<span class="okc">✅ آفرین، پاسخ درست است!</span>';
+   upd();
+  };
+  d.append(btn,fb);
+ }else{
+  const opts=[{t:q.a,ok:1},...q.w.map(t=>({t,ok:0}))].sort(()=>Math.random()-.5);
+  const fb=document.createElement("div");fb.className="fb";
+  opts.forEach(o=>{
+   const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+   b.onclick=()=>{
+    d.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add("ok")});
+    if(o.ok){C++;fb.innerHTML='<span class="okc">✅ آفرین، پاسخ درست است!</span>'}
+    else{W++;b.classList.add("no");fb.innerHTML='<span class="noc">❌ پاسخ نادرست است. پاسخ درست با رنگ سبز مشخص شد.</span>'}
+    upd();
+   };
+   d.appendChild(b);
+  });
+  d.appendChild(fb);
+ }
+ box.appendChild(d);
+});
+upd();
+</script>
+</body>
+</html>
