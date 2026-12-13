@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دنیای کسرها</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,"IRANSans",Tahoma,"Noto Naskh Arabic",sans-serif;background:linear-gradient(160deg,#dff4ff,#f3e8ff 55%,#fff3d6);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#27304a;line-height:1.9}
+main{flex:1;min-height:0;overflow-y:auto;padding:16px 12px}
+main>*{max-width:720px;margin-left:auto;margin-right:auto}
+#fb>*{max-width:100%}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 24px #5a4a9a22;margin-bottom:14px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{text-align:center;color:#6c3fd1;font-size:1.9rem}
+h2{color:#6c3fd1;font-size:1.15rem;margin-bottom:8px}
+.center{text-align:center}
+button{font:inherit;border:0;border-radius:14px;cursor:pointer;padding:10px 18px;font-weight:bold;transition:transform .15s}
+button:active{transform:scale(.97)}
+.counts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 18px}
+.counts button{background:#eef0ff;font-size:1.1rem;line-height:1.5;padding:12px 8px}
+.counts button.sel{background:#6c3fd1;color:#fff}
+.go{display:block;width:100%;background:#ff8a3d;color:#fff;font-size:1.2rem}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:bold}
+.bar{height:14px;background:#e8e6f5;border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#35c48b,#35a7e8);transition:width .4s}
+.tag{display:inline-block;background:#fff0c9;border-radius:10px;padding:0 10px;font-size:.9rem}
+.math{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-weight:bold}
+.big{font-size:2.2rem;margin:14px 0}
+.frac{direction:ltr;unicode-bidi:isolate;display:inline-flex;flex-direction:column;align-items:center;line-height:1.35;min-width:1.5em;vertical-align:middle}
+.frac b:first-child{border-bottom:3px solid currentColor;padding:0 6px;align-self:stretch;text-align:center}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.work{direction:ltr;unicode-bidi:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 8px;font-weight:bold;font-size:1.6rem;margin:12px 0}
+.grp{display:inline-flex;align-items:center;gap:8px;direction:ltr;white-space:nowrap}
+.work input{font:inherit;font-size:1.2rem;width:2.5em;height:1.9em;margin:3px 0;text-align:center;direction:ltr;border:2px dashed #8b78d8;border-radius:9px;background:#f7f5ff;color:#27304a;padding:0}
+.work input:disabled{background:#eee;opacity:.6}
+.work input.ok{background:#d9f7e6;border:2px solid #1f9d63;opacity:1}
+.work input.bad{background:#ffe0e0;border:2px solid #d64545;opacity:1}
+.work .frac b{display:flex;justify-content:center;align-items:center;gap:3px}
+.hint{font-size:.95rem;color:#5b6285;text-align:right}
+.homebtn{background:#eef0ff;color:#4b2a9e;padding:4px 14px;margin-bottom:8px}
+s{color:#d64545;text-decoration-thickness:2px;font-size:.85em;margin:0 2px}
+#err{color:#d64545;font-weight:bold}
+.msg{font-weight:bold;font-size:1.15rem;margin-bottom:8px}
+.step{background:#f7f5ff;border-radius:12px;padding:8px 10px;margin:8px 0}
+.step .math{font-size:1.2rem;margin-top:4px}
+.method{background:#e3f6ff;border-right:5px solid #35a7e8;border-radius:10px;padding:8px 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:#f1f4ff;border-radius:12px;padding:8px;text-align:center}
+.stats strong{display:block;font-size:1.4rem}
+details{border:2px solid #e4e2f4;border-radius:14px;padding:8px 12px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:bold}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+footer{flex:none;text-align:center;background:#4b2a9e;color:#fff;font-weight:bold;font-size:1.15rem;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer>بهرامی نژاد</footer>
+<script>
+/* LOGIC-START */
+const OPS=['add','sub','mul','div'];
+const NAMES={add:'جمع کسرها',sub:'تفریق کسرها',mul:'ضرب کسرها',div:'تقسیم کسرها'};
+const SIGN={add:'+',sub:'−',mul:'×',div:'÷'};
+const LEVELS=['آسان','متوسط','دشوار'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const simp=(n,d)=>{const g=gcd(n,d)||1;return [n/g,d/g]};
+function seeded(s){return()=>(s=(s*48271)%2147483647)/2147483647}
+function buildBank(){
+  const rnd=seeded(20261205), bank=[], seen=new Set();
+  const int=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+  const MAXD=[6,9,12], QUOTA=[18,24,18];
+  const proper=level=>{for(;;){const d=int(2,MAXD[level]),n=int(1,d-1);if(gcd(n,d)===1)return[n,d]}};
+  for(const op of OPS) for(let level=0;level<3;level++){
+    let made=0;
+    while(made<QUOTA[level]){
+      let a=proper(level), b=proper(level);
+      if((op==='add'||op==='sub') && a[1]===b[1]) continue;
+      if(op==='sub'){ const c=a[0]*b[1]-b[0]*a[1]; if(c===0)continue; if(c<0)[a,b]=[b,a]; }
+      const big=Math.max(a[1],b[1]);
+      if(level===1 && big<5) continue;
+      if(level===2 && big<8) continue;
+      const key=op+':'+a+':'+b;
+      if(seen.has(key)) continue;
+      seen.add(key);
+      bank.push(makeQuestion(op,level,a,b,bank.length+1));
+      made++;
+    }
+  }
+  return bank;
+}
+function solve(op,a,b){
+  const[p,q]=a,[r,s]=b;
+  if(op==='add'||op==='sub'){const l=q*s/gcd(q,s),x=p*(l/q),y=r*(l/s);return[op==='add'?x+y:x-y,l]}
+  return op==='mul'?[p*r,q*s]:[p*s,q*r];
+}
+function makeQuestion(op,level,a,b,id){
+  return{id,op,level,a,b,answer:simp(...solve(op,a,b))};
+}
+function shuffle(x){const a=x.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const PER_OP=5;
+function pickExam(bank,op){
+  return[0,0,1,1,2].map((level,i,a)=>({level,n:a.slice(0,i).filter(l=>l===level).length}))
+    .reduce((out,{level})=>{
+      const used=out.map(q=>q.id);
+      const pool=shuffle(bank.filter(q=>q.op===op&&q.level===level&&!used.includes(q.id)));
+      out.push(pool[0]);return out;
+    },[]);
+}
+/* LOGIC-END */
+const BANK=buildBank();
+const app=document.getElementById('app');
+const fa=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const num=x=>`<span class="num">${fa(x)}</span>`;
+const F=(n,d)=>`<span class="frac"><b>${fa(n)}</b><b>${fa(d)}</b></span>`;
+const V=([n,d])=>d===1?num(n):F(n,d);
+const M=(html,cls='')=>`<div class="math ${cls}" dir="ltr">${html}</div>`;
+const expr=q=>`${F(...q.a)}<span>${SIGN[q.op]}</span>${F(...q.b)}`;
+const same=(x,y)=>x[0]*y[1]===y[0]*x[1];
+/* second fraction of the multiplication (reciprocal for division) */
+const second=q=>q.op==='div'?[q.b[1],q.b[0]]:q.b;
+const canCancel=q=>{if(q.op!=='mul'&&q.op!=='div')return false;const[r,d]=second(q);return gcd(q.a[0],d)>1||gcd(r,q.a[1])>1};
+const FINAL='پاسخ نهایی را بنویس (تا حد امکان ساده). اگر عدد صحیح است، مخرج را ۱ بنویس.';
+const CANCEL='✂️ می‌توانی قبل از ضرب، یک صورت و یک مخرج را بر عدد مشترک تقسیم کنی و عددهای ساده‌شده را بنویسی.';
+function HINTS(q){
+  const h=q.op==='add'||q.op==='sub'?['دو کسر را با مخرج مشترک بنویس.']
+    :q.op==='mul'?['صورت‌ها و مخرج‌ها را به شکل ضرب بنویس.']
+    :['کسر دوم را معکوس کن.',...(canCancel(q)?['صورت‌ها و مخرج‌ها را به شکل ضرب بنویس.']:[])];
+  h.push(FINAL);
+  const out=h.map((t,i)=>`مرحلهٔ ${fa(i+1)}: ${t}`);
+  if(canCancel(q))out.push(CANCEL);
+  return out;
+}
+function work(q){
+  let i=0;
+  const box=step=>`<input data-step="${step}" data-k="${i++}" inputmode="numeric" maxlength="4" aria-label="جای خالی ${fa(i)}">`;
+  const fr=(t,b)=>`<span class="frac"><b>${t()}</b><b>${b()}</b></span>`;
+  const one=step=>fr(()=>box(step),()=>box(step));
+  const g=h=>`<span class="grp">${h}</span>`;
+  const product=step=>fr(()=>box(step)+'×'+box(step),()=>box(step)+'×'+box(step));
+  const parts=[];let step=0;
+  if(q.op==='add'||q.op==='sub') parts.push(one(step)+`<span>${SIGN[q.op]}</span>`+one(step++));
+  else if(q.op==='mul') parts.push(product(step++));
+  else{
+    parts.push(F(...q.a)+'<span>×</span>'+one(step++));
+    if(canCancel(q)) parts.push(product(step++));
+  }
+  parts.push(one(step));
+  return `<div class="work" dir="ltr">${g(expr(q))}${parts.map(h=>g('<span>=</span>'+h)).join('')}</div>`;
+}
+/* returns one true/false per blank */
+function check(q,v){
+  const[p,b]=q.a,[r,d]=q.b,raw=solve(q.op,q.a,q.b);
+  const pair=(i,t)=>[v[i]===t[0],v[i+1]===t[1]];
+  const final=i=>{const ok=v[i+1]>0&&same([v[i],v[i+1]],q.answer);return[ok,ok]};
+  if(q.op==='add'||q.op==='sub'){
+    const common=x=>x>0&&x%b===0&&x%d===0, L=common(v[1])?v[1]:common(v[3])?v[3]:raw[1];
+    const x=p*L/b,y=r*L/d;
+    return[...pair(0,[x,L]),...pair(2,[y,L]),...final(4)];
+  }
+  /* four blanks x×y over z×w: the original factors or cancelled ones, in either order */
+  const product=(i,[m,n],[k,l])=>{
+    const[x,y,z,w]=v.slice(i,i+4);
+    const fits=(a,b,s,t)=>a>0&&b>0&&((s%a===0&&t%b===0)||(t%a===0&&s%b===0));
+    if(fits(x,y,m,n)&&fits(z,w,k,l)&&same([x*y,z*w],q.answer))return[true,true,true,true];
+    return[x===m,y===n,z===k,w===l];
+  };
+  if(q.op==='mul')return[...product(0,[p,r],[b,d]),...final(4)];
+  const first=pair(0,[d,r]);
+  return canCancel(q)?[...first,...product(2,[p,d],[b,r]),...final(6)]:[...first,...final(2)];
+}
+function fill(root,values,marks){
+  root.querySelectorAll('.work input').forEach((x,i)=>{x.value=fa(values[i]);x.disabled=true;x.classList.add(marks[i]?'ok':'bad')});
+}
+const latin=x=>x.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+
+function explain(q){
+  const[p,q1]=q.a,[r,s]=q.b,raw=solve(q.op,q.a,q.b),steps=[];
+  let method;
+  if(q.op==='add'||q.op==='sub'){
+    const l=raw[1],m=l/q1,k=l/s,S=SIGN[q.op];
+    method='روش: مخرج مشترک';
+    steps.push(['کوچک‌ترین مخرج مشترک دو کسر را پیدا می‌کنیم: '+num(l),'']);
+    steps.push(['صورت و مخرج هر کسر را در یک عدد ضرب می‌کنیم تا مخرج‌ها برابر شوند.',
+      `${F(p,q1)} = ${F(`${p}×${m}`,`${q1}×${m}`)} = ${F(p*m,l)}`]);
+    steps.push(['',`${F(r,s)} = ${F(`${r}×${k}`,`${s}×${k}`)} = ${F(r*k,l)}`]);
+    steps.push([`صورت‌ها را ${q.op==='add'?'جمع':'تفریق'} می‌کنیم و مخرج مشترک را می‌نویسیم.`,
+      `${F(p*m,l)} ${S} ${F(r*k,l)} = ${F(`${p*m} ${S} ${r*k}`,l)} = ${F(...raw)}`]);
+  }else{
+    let x=r,y=s;
+    if(q.op==='div'){
+      method='روش: ضرب کسر اول در معکوس کسر دوم';
+      x=s;y=r;
+      steps.push(['کسر دوم را معکوس و تقسیم را به ضرب تبدیل می‌کنیم.',`${expr(q)} = ${F(p,q1)} × ${F(x,y)}`]);
+    } else method='روش: صورت در صورت، مخرج در مخرج';
+    const g1=gcd(p,y),g2=gcd(x,q1);
+    if(g1>1||g2>1){
+      const cut=(n,g)=>g>1?`<s>${fa(n)}</s>${fa(n/g)}`:fa(n);
+      const fr=(t,b)=>`<span class="frac"><b>${t}</b><b>${b}</b></span>`;
+      const said=[g1>1?`${num(p)} و ${num(y)} را بر ${num(g1)}`:'',g2>1?`${num(x)} و ${num(q1)} را بر ${num(g2)}`:''].filter(Boolean).join(' و ');
+      steps.push([`راه ساده کردن: قبل از ضرب، ${said} تقسیم می‌کنیم.`,
+        `${fr(cut(p,g1),cut(q1,g2))} × ${fr(cut(x,g2),cut(y,g1))} = ${F(p/g1,q1/g2)} × ${F(x/g2,y/g1)} = ${V(q.answer)}`]);
+      steps.push(['راه دیگر: اول ضرب می‌کنیم و در پایان ساده می‌کنیم.','']);
+    }
+    steps.push(['صورت‌ها را در هم و مخرج‌ها را در هم ضرب می‌کنیم.',`${F(p,q1)} × ${F(x,y)} = ${F(`${p}×${x}`,`${q1}×${y}`)} = ${F(...raw)}`]);
+  }
+  const g=gcd(...raw);
+  if(g>1) steps.push([`صورت و مخرج را بر ${num(g)} تقسیم می‌کنیم تا ساده شود.`,`${F(...raw)} = ${V(q.answer)}`]);
+  else if(q.answer[1]===1) steps.push(['مخرج برابر یک است، پس حاصل عدد صحیح است.',`${F(...raw)} = ${V(q.answer)}`]);
+  else steps.push(['این کسر ساده‌تر نمی‌شود.','']);
+  return `<div class="method">${method}</div>`+steps.map(([t,m])=>`<div class="step">${t}${m?M(m):''}</div>`).join('')+`<div class="step">پاسخ نهایی:${M(`${expr(q)} = ${V(q.answer)}`)}</div>`;
+}
+
+const KEY='fraction-world-v1';
+let player='',tot={right:0,wrong:0};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');player=String(d.player||'').slice(0,40);tot.right=+d.right||0;tot.wrong=+d.wrong||0}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({player,right:tot.right,wrong:tot.wrong}))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let chosen='add',exam=[],idx=0,picks=[],start=0,timer=null;
+const correct=()=>picks.filter(p=>p.ok).length;
+const score=()=>Math.round(correct()*100/exam.length);
+const clock=sec=>fa(String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'));
+const elapsed=()=>Math.floor((Date.now()-start)/1000);
+
+const HOME='<button type="button" class="homebtn">🏠 برگشت به خانه</button>';
+function bindHome(ask){
+  app.querySelector('.homebtn').onclick=()=>{if(!ask||confirm('آزمون ناتمام می‌ماند. به خانه برمی‌گردی؟'))home()};
+}
+function home(){
+  clearInterval(timer);
+  app.scrollTop=0;
+  app.innerHTML=`<div class="card center"><div style="font-size:3rem">🚀🍕</div><h1>دنیای کسرها</h1><p>ماجراجویی کسرها برای پایه‌های پنجم و ششم</p></div>
+  <div class="card"><h2>✏️ نام و نام خانوادگی:</h2><input id="pname" type="text" maxlength="40" autocomplete="off" placeholder="نام و نام خانوادگی را بنویس" value="${esc(player)}" style="width:100%;font:inherit;font-size:1.1rem;padding:8px 12px;border:2px solid #8b78d8;border-radius:12px;background:#f7f5ff;color:#27304a;direction:rtl">
+  <h2 style="margin-top:14px">📊 آمار کل تمرین‌ها</h2><div class="stats"><div>پاسخ درست<strong style="color:#1f9d63">${num(tot.right)}</strong></div><div>پاسخ اشتباه<strong style="color:#d64545">${num(tot.wrong)}</strong></div></div>
+  ${tot.right+tot.wrong?`<button type="button" id="reset" class="homebtn" style="margin-top:10px">پاک کردن آمار</button>`:''}</div>
+  <div class="card"><p>هر سؤال را مرحله به مرحله و به ترتیب، با پر کردن جاهای خالی حل کن. برای گرفتن امتیاز همهٔ جاهای خالی باید درست باشند. بعد از هر پاسخ، راه‌حل را می‌بینی. پاسخ ثبت‌شده تغییر نمی‌کند.</p>
+  <h2>یکی از چهار بخش را انتخاب کن (هر بخش ${fa(PER_OP)} تمرین دارد):</h2><div class="counts">${OPS.map(o=>`<button data-op="${o}" class="${o===chosen?'sel':''}"><span style="font-size:1.8rem">${SIGN[o]}</span><br><span style="font-size:.9rem">${NAMES[o]}</span></button>`).join('')}</div>
+  <button class="go" id="go">شروع ماجراجویی</button></div>`;
+  document.getElementById('pname').oninput=e=>{player=e.target.value.trim();save()};
+  const rb=document.getElementById('reset');if(rb)rb.onclick=()=>{if(confirm('آمار پاسخ‌های درست و اشتباه پاک شود؟')){tot={right:0,wrong:0};save();home()}};
+  app.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{chosen=b.dataset.op;home()});
+  document.getElementById('go').onclick=()=>{
+    exam=pickExam(BANK,chosen);idx=0;picks=[];start=Date.now();
+    timer=setInterval(()=>{const t=document.getElementById('time');if(t)t.textContent=clock(elapsed())},500);
+    question();
+  };
+}
+function question(){
+  const q=exam[idx];
+  app.innerHTML=`<div class="card">${HOME}<div class="top"><span>سؤال ${num(idx+1)} از ${num(exam.length)}</span><span>امتیاز: <span id="score">${num(score())}</span></span><span>⏱ <span class="num" id="time">${clock(elapsed())}</span></span></div>
+  <div class="bar"><i id="fill" style="width:${idx*100/exam.length}%"></i></div></div>
+  <div class="card center"><span class="tag">${NAMES[q.op]}</span> <span class="tag">${LEVELS[q.level]}</span>
+  <form id="form" autocomplete="off">${work(q)}${HINTS(q).map(h=>`<p class="hint">${h}</p>`).join('')}
+  <p id="err" role="alert"></p><button class="go" id="send">ثبت پاسخ</button></form></div><div id="fb"></div>`;
+  app.scrollTop=0;
+  bindHome(true);
+  const inputs=[...app.querySelectorAll('.work input')],err=document.getElementById('err');
+  const unlock=()=>{let open=true;[0,1,2].forEach(step=>{const g=inputs.filter(x=>+x.dataset.step===step);g.forEach(x=>x.disabled=!open);open=open&&g.every(x=>latin(x.value))})};
+  inputs.forEach(x=>x.oninput=()=>{x.value=fa(latin(x.value));err.textContent='';unlock()});
+  unlock();
+  document.getElementById('form').onsubmit=e=>{
+    e.preventDefault();
+    if(picks.length>idx)return;
+    const empty=inputs.find(x=>!latin(x.value));
+    if(empty){err.textContent='همهٔ جاهای خالی را به ترتیب پر کن.';if(!empty.disabled)empty.focus();return}
+    const values=inputs.map(x=>+latin(x.value));
+    if(values[values.length-1]===0){err.textContent='مخرج نمی‌تواند صفر باشد.';return}
+    const marks=check(q,values),ok=marks.every(Boolean),last2=values.slice(-2);
+    picks.push({values,marks,ok});ok?tot.right++:tot.wrong++;save();
+    fill(app,values,marks);
+    document.getElementById('send').remove();
+    document.activeElement.blur();
+    document.getElementById('score').innerHTML=num(score());
+    document.getElementById('fill').style.width=(idx+1)*100/exam.length+'%';
+    const last=idx===exam.length-1, duration=elapsed();
+    if(last)clearInterval(timer);
+    const note=ok&&last2[1]!==1&&gcd(...last2)>1?`<div class="step">پاسخ تو درست است. شکل ساده‌شدهٔ آن:${M(V(q.answer))}</div>`:'';
+    document.getElementById('fb').innerHTML=`<div class="card"><p class="msg" style="color:${ok?'#1f9d63':'#d64545'}">${ok?'✅ آفرین! پاسخ درست است.':'❌ پاسخ درست نیست. راه‌حل را بررسی کن.'}</p>${note}${explain(q)}<button class="go" id="next">${last?'دیدن کارنامه':'سؤال بعدی'}</button></div>`;
+    document.getElementById('next').onclick=()=>{if(last)report(duration);else{idx++;question()}};
+    document.getElementById('fb').scrollIntoView({behavior:'smooth'});
+  };
+}
+function report(duration){
+  const c=correct(),pc=score();
+  const topics=OPS.filter(op=>exam.some(q=>q.op===op)).map(op=>{const ids=exam.map((q,i)=>i).filter(i=>exam[i].op===op),ok=ids.filter(i=>picks[i].ok).length;return{op,ok,total:ids.length,p:Math.round(ok*100/ids.length)}});
+  const list=f=>topics.filter(f).map(t=>NAMES[t.op]).join('، ');
+  const msg=pc>=90?'🏆 عالی بود! تو قهرمان دنیای کسرها هستی.':pc>=70?'🌟 خیلی خوب بود! با کمی تمرین عالی می‌شوی.':pc>=50?'👍 خوب تلاش کردی. راه‌حل‌ها را مرور کن.':'🌱 ناامید نشو! با تمرین بیشتر پیشرفت می‌کنی.';
+  app.innerHTML=`<div class="card center">${HOME}<h1>کارنامه</h1>${player?`<p class="msg">${esc(player)}</p>`:''}<p class="msg">${msg}</p><div class="stats">
+  ${[['کل سؤال‌ها',num(exam.length)],['پاسخ درست',num(c)],['پاسخ نادرست',num(exam.length-c)],['نمره از ۱۰۰',num(pc)],['درصد موفقیت',num(pc+'٪')],['مدت آزمون',`<span class="num">${clock(duration)}</span>`]].map(([a,b])=>`<div>${a}<strong>${b}</strong></div>`).join('')}</div></div>
+  <div class="card"><h2>عملکرد در هر مبحث</h2>${topics.map(t=>`<p>${NAMES[t.op]}: ${num(t.ok)} از ${num(t.total)} (${num(t.p+'٪')})</p><div class="bar"><i style="width:${t.p}%"></i></div>`).join('')}
+  <p style="margin-top:12px">💪 نقاط قوت: ${list(t=>t.p>=75)||'هنوز در حال رشد است'}</p><p>📌 نیازمند تمرین: ${list(t=>t.p<75)||'مبحث خاصی نیست؛ آفرین!'}</p></div>
+  <div class="card"><h2>مرور سؤال‌ها</h2>${exam.map((q,i)=>`<details><summary>${picks[i].ok?'✅':'❌'} سؤال ${num(i+1)} — ${NAMES[q.op]}</summary><p>مراحل تو:</p><div data-review="${i}">${work(q)}</div><div class="row">پاسخ درست: ${M(V(q.answer))}</div>${explain(q)}</details>`).join('')}
+  <button class="go" id="again">آزمون دوباره</button></div>`;
+  app.scrollTop=0;
+  app.querySelectorAll('[data-review]').forEach(el=>{const p=picks[+el.dataset.review];fill(el,p.values,p.marks)});
+  document.getElementById('again').onclick=home;
+  bindHome(false);
+}
+home();
+</script>
+</body>
+</html>

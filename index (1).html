@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فهرست تمرین‌های ریاضی</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,"IRANSans",Tahoma,"Noto Naskh Arabic",sans-serif;background:linear-gradient(160deg,#dff4ff,#f3e8ff 55%,#fff3d6);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:#27304a;line-height:1.9}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:20px 14px}
+.head{text-align:center;margin-bottom:18px}
+.head .school{font-size:.95rem;color:#5b6285}
+.head h1{color:#6c3fd1;font-size:1.7rem;margin:4px 0}
+.head p{color:#5b6285}
+.list{display:grid;gap:12px}
+a.item{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 8px 24px #5a4a9a22;border-right:7px solid var(--c);transition:transform .15s}
+a.item:active{transform:scale(.98)}
+.ic{flex:none;width:54px;height:54px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:1.8rem}
+.tx b{display:block;font-size:1.1rem;color:#27304a}
+.tx span{font-size:.9rem;color:#5b6285}
+.go{margin-inline-start:auto;color:var(--c);font-size:1.4rem;font-weight:bold}
+footer{text-align:center;background:#4b2a9e;color:#fff;font-weight:bold;font-size:1.15rem;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div class="school">آموزش و پرورش توکهور و هشت‌بندی</div>
+    <h1>🚀 تمرین‌های ریاضی</h1>
+    <p>یکی از تمرین‌ها را انتخاب کن</p>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+<footer>بهرامی نژاد</footer>
+<script>
+/* برای افزودن تمرین جدید، یک خط به این فهرست اضافه کنید */
+const ITEMS=[
+  {title:'دنیای کسرها',desc:'جمع، تفریق، ضرب و تقسیم کسرها (پنجم و ششم)',href:'kasr.html',icon:'🍕',color:'#ff8a3d'},
+  {title:'آزمون فصل ۱ ریاضی ششم',desc:'عددنویسی، بخش‌پذیری و عددهای صحیح',href:'fasl1.html',icon:'📝',color:'#1f6fb5'}
+];
+const list=document.getElementById('list');
+ITEMS.forEach(i=>{
+  const a=document.createElement('a');
+  a.className='item';a.href=i.href;a.style.setProperty('--c',i.color);
+  const ic=document.createElement('div');ic.className='ic';ic.textContent=i.icon;
+  const tx=document.createElement('div');tx.className='tx';
+  const b=document.createElement('b');b.textContent=i.title;
+  const s=document.createElement('span');s.textContent=i.desc;
+  tx.append(b,s);
+  const g=document.createElement('div');g.className='go';g.textContent='‹';
+  a.append(ic,tx,g);list.appendChild(a);
+});
+</script>
+</body>
+</html>
