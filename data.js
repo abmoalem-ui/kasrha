@@ -5,7 +5,11 @@
    ۱) فایل تمرین را در مخزن آپلود کنید (نام انگلیسی، بدون فاصله و پرانتز)
    ۲) یک خط مثل زیر را به انتهای items همان درس (قبل از  ] ) اضافه کنید:
 
-        { title:"عنوان تمرین", href:"نام-فایل.html" },
+        { title:"عنوان تمرین", href:"نام-فایل.html", type:"tamrin" },
+        { title:"عنوان موشن",  href:"نام-فایل.html", type:"moshn"  },
+
+   type:"tamrin" یعنی در بخش «تمرینات» و type:"moshn" یعنی در بخش «موشن» نمایش داده شود.
+   اگر type نوشته نشود، آیتم در «تمرینات» می‌آید.
 
    نکته‌ها:
    - بین آیتم‌ها کاما بگذارید. «"» و «,» را فارسی ننویسید.
@@ -16,14 +20,16 @@ const SUBJECTS = [
   {
     name: "ریاضی", icon: "➗", color: "#e53935", desc: "عدد، کسر، هندسه و آمار",
     items: [
-      { title: "فهرست تمرین‌های ریاضی", href: "Math_list.html" },
-      { title: "تمرین کسر",             href: "kasr.html" },
+      { title: "فهرست تمرین‌های ریاضی", href: "Math_list.html", type: "tamrin" },
+      { title: "تمرین کسر",             href: "kasr.html", type: "tamrin" },
+      { title: "آزمون ریاضی ششم (فصل ۱ و ۲)", href: "azmoon-riazi-6.html", type: "tamrin" },
+      { title: "موشن‌گرافی کسرهای نابرابر", href: "moshn-kasr.html", type: "moshn" },
     ]
   },
   {
     name: "فارسی", icon: "📖", color: "#8e24aa", desc: "بخوانیم، بنویسیم، نگارش",
     items: [
-      { title: "فارسی درس اول", href: "fasl1.html" },
+      { title: "فارسی درس اول", href: "fasl1.html", type: "tamrin" },
     ]
   },
   {
