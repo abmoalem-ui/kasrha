@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسلاید آموزشی: انواع جمله – فارسی ششم</title>
+<style>
+  :root{
+    --ink:#1f3a4d; --muted:#4d6475; --paper:#f6f3ec; --card:#ffffff;
+    --teal:#1d7f8c; --pink:#b82e68; --amber:#a8600a; --green:#456b2b;
+    --stage-bg:#d9dde0;
+  }
+  @media (prefers-color-scheme: dark){ :root{ --stage-bg:#14191d; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--stage-bg);display:flex;align-items:center;justify-content:center;overflow:hidden;
+       font-family:'Vazirmatn','Vazir','Tahoma','Segoe UI',sans-serif}
+  /*S*/.stage{width:1920px;height:1080px;flex:none;transform-origin:center center;background:var(--paper);color:var(--ink);
+         padding:72px 96px 56px;display:flex;flex-direction:column;gap:30px;position:relative}
+  header h1{font-size:76px;font-weight:800;line-height:1.2}
+  header p{font-size:32px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1}
+  .card{background:var(--card);border-radius:16px;border-top:12px solid var(--c);padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px}
+  .card h2{font-size:46px;font-weight:800;color:var(--c)}
+  .def{font-size:28px;line-height:1.6}
+  .sign{font-size:28px;color:var(--muted);border-bottom:2px dashed #c9cfd3;padding-bottom:12px}
+  .sign b{color:var(--c);font-size:34px}
+  ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{font-size:28px;line-height:1.65;font-weight:600;background:var(--tint);border-radius:10px;padding:10px 16px}
+  li small{display:block;font-size:22px;font-weight:400;color:var(--muted)}
+  .try{border:2px dashed var(--c);background:transparent;color:var(--muted);font-weight:400}
+  footer{font-size:23px;color:var(--muted)}
+  .t1{--c:var(--teal);--tint:#e7f3f4}
+  .t2{--c:var(--pink);--tint:#fbe9f1}
+  .t3{--c:var(--amber);--tint:#fcf0de}
+  .t4{--c:var(--green);--tint:#ecf3e5}
+  .stage[hidden]{display:none}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1}
+  .panel{background:var(--card);border-radius:16px;border-top:12px solid var(--c);padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+  .panel h2{font-size:52px;font-weight:800;color:var(--c)}
+  .panel .def{font-size:30px}
+  .panel li{font-size:30px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .tag{font-size:22px;font-weight:600;color:var(--c);background:var(--card);border-radius:20px;padding:2px 14px;white-space:nowrap}
+  .v{color:var(--pink);font-weight:800;border-bottom:4px solid var(--pink)}
+  .n{color:var(--teal);font-weight:800;border-bottom:4px solid var(--teal)}
+  .tip{font-size:26px;color:var(--muted);background:#e7f3f4;border-radius:10px;padding:10px 16px;line-height:1.6}
+  nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:10px;direction:rtl;z-index:5}
+  nav button{font:inherit;font-size:16px;padding:6px 16px;border-radius:20px;border:1px solid #8a959c;background:#fff;color:#1f3a4d;cursor:pointer}
+  nav button:focus-visible{outline:3px solid #1d7f8c}
+  @media print{
+    @page{size:1920px 1080px;margin:0}
+    body{background:none;display:block;overflow:visible}
+    .stage{transform:none!important;break-after:page}
+    .stage[hidden]{display:flex!important}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="s1">
+  <header>
+    <h1>انواع جمله</h1>
+    <p>جمله، یک یا چند کلمه است که پیام کامل را از گوینده به شنونده می‌رساند.</p>
+  </header>
+
+  <section class="grid">
+    <article class="card t1">
+      <h2>جمله‌ی خبری</h2>
+      <p class="def">خبری را بیان می‌کند.</p>
+      <p class="sign">نشانه‌ی پایان: نقطه <b>.</b></p>
+      <ul>
+        <li>باد بهاری وزید.<small>درس معرفت آفریدگار</small></li>
+        <li>دو دوست، پیاده از جاده‌ای در بیابان عبور می‌کردند.<small>حکایت «محبت»</small></li>
+        <li>دوستش به کمکش شتافت و او را نجات داد.<small>حکایت «محبت»</small></li>
+      </ul>
+    </article>
+
+    <article class="card t2">
+      <h2>جمله‌ی پرسشی</h2>
+      <p class="def">پرسشی در آن وجود دارد.</p>
+      <p class="sign">نشانه‌ی پایان: علامت سؤال <b>؟</b></p>
+      <ul>
+        <li>بلبل و قمری چه خواند؟<small>شعر سعدی</small></li>
+        <li>به نظر بلعمی، چه چیزی سبب روشنایی دل می‌شود؟<small>درک مطلب</small></li>
+        <li>پیام مشترک بلعمی و سعدی چیست؟<small>درک مطلب</small></li>
+      </ul>
+    </article>
+
+    <article class="card t3">
+      <h2>جمله‌ی امری</h2>
+      <p class="def">خواهش یا فرمانی در آن بیان می‌شود.</p>
+      <p class="sign">نشانه‌ی پایان: نقطه <b>.</b></p>
+      <ul>
+        <li>خیز و غنیمت شمار.<small>شعر سعدی</small></li>
+        <li>بچه‌ها، هر پنج گروه دقت کنید.<small>درس پنجره‌های شناخت</small></li>
+        <li>هیچ عجله نکنید.<small>درس پنجره‌های شناخت</small></li>
+      </ul>
+    </article>
+
+    <article class="card t4">
+      <h2>جمله‌ی عاطفی</h2>
+      <p class="def">بیانگر احساس و عاطفه است.</p>
+      <p class="sign">نشانه‌ی پایان: علامت تعجب <b>!</b></p>
+      <ul>
+        <li>چه گل زیبایی!<small>دانش زبانی</small></li>
+        <li>خیلی عالی بود!<small>سخن معلم، درس پنجره‌های شناخت</small></li>
+        <li class="try">خودتان یک جمله‌ی عاطفی درباره‌ی طبیعت بنویسید.</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer>منبع: کتاب فارسی ششم دبستان، درس اول «معرفت آفریدگار» و درس دوم «پنجره‌های شناخت»</footer>
+</main>
+
+<main class="stage" id="s2" hidden>
+  <header>
+    <h1>فعل و نهاد</h1>
+    <p>در هر جمله، «نهاد» انجام‌دهنده‌ی کار و «فعل» نشان‌دهنده‌ی انجام کار است.</p>
+  </header>
+  <section class="panels">
+    <article class="panel t2">
+      <h2>فعل</h2>
+      <p class="def">فعل، انجام شدن کار یا رخ دادن حالتی را در یکی از زمان‌های گذشته، حال یا آینده نشان می‌دهد.</p>
+      <ul>
+        <li><span>باد بهاری <span class="v">وزید</span>.</span><span class="tag">گذشته</span></li>
+        <li><span>معلم چند کلمه را روی تخته <span class="v">نوشت</span>.</span><span class="tag">گذشته</span></li>
+        <li><span>دوستش به کمکش <span class="v">شتافت</span> و او را <span class="v">نجات داد</span>.</span><span class="tag">گذشته</span></li>
+        <li><span>دو دوست در بیابان <span class="v">عبور می‌کردند</span>.</span><span class="tag">گذشته</span></li>
+        <li><span>ما <span class="v">فکر می‌کنیم</span>.</span><span class="tag">حال</span></li>
+        <li><span>معلم چند کلمه را روی تخته <span class="v">خواهد نوشت</span>.</span><span class="tag">آینده (مثال کلاسی)</span></li>
+      </ul>
+    </article>
+    <article class="panel t1">
+      <h2>نهاد</h2>
+      <p class="def">نهاد، کسی یا چیزی است که کار جمله را انجام می‌دهد.</p>
+      <ul>
+        <li><span><span class="n">باد بهاری</span> وزید.</span></li>
+        <li><span><span class="n">معلم</span> چند کلمه را روی تخته نوشت.</span></li>
+        <li><span><span class="n">پروانه</span> از گروه «ایمان» برخاست.</span></li>
+        <li><span><span class="n">ریحانه</span> از گروه «اخلاق» بلند شد.</span></li>
+        <li><span><span class="n">مریم</span> از گروه «علم» برخاست.</span></li>
+        <li><span><span class="n">دو دوست</span> در بیابان عبور می‌کردند.</span></li>
+      </ul>
+      <p class="tip">برای پیدا کردن نهاد بپرسید: چه کسی یا چه چیزی کار را انجام داد؟</p>
+    </article>
+  </section>
+  <footer>منبع: کتاب فارسی ششم دبستان، درس اول «معرفت آفریدگار» و درس دوم «پنجره‌های شناخت»، حکایت «محبت»</footer>
+</main>
+
+<nav aria-label="اسلایدها">
+  <button id="next" type="button">اسلاید بعد</button>
+  <button id="prev" type="button">اسلاید قبل</button>
+</nav>
+
+<script>
+  (function(){
+    var slides=[].slice.call(document.querySelectorAll('.stage')),i=0;
+    function fit(){
+      var k=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+      slides.forEach(function(e){e.style.transform='scale('+k+')'});
+    }
+    function show(n){
+      i=Math.max(0,Math.min(slides.length-1,n));
+      slides.forEach(function(e,j){e.hidden=(j!==i)});
+    }
+    document.getElementById('next').onclick=function(){show(i+1)};
+    document.getElementById('prev').onclick=function(){show(i-1)};
+    document.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'||e.key==='PageDown')show(i+1);
+      if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);
+    });
+    window.addEventListener('resize',fit);fit();show(0);
+  })();
+</script>
+</body>
+</html>
