@@ -22,7 +22,7 @@ const SUBJECTS = [
     items: [
       { title: "فهرست تمرین‌های ریاضی", href: "Math_list.html", type: "tamrin" },
       { title: "تمرین کسر",             href: "kasr.html", type: "tamrin" },
-      { title: "آزمون ریاضی ششم (فصل ۱ و ۲)", href: "azmoon-riazi-6.html", type: "tamrin" },
+      { title: "آزمون ریاضی ششم (فصل ۱ و ۲)", href: "azmoon-riazi-1.html", type: "tamrin" },
       { title: "موشن‌گرافی کسرهای نابرابر", href: "moshn-kasr.html", type: "moshn" },
     ]
   },
