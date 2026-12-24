@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمون علوم تجربی پایه ششم – درس ۹: سفر انرژی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--card:#fff;--tx:#12304a;--mut:#5a7086;--bd:#d3e0ee;--pri:#1f6fb5;--ok:#12a05c;--okb:#e2f7ec;--no:#d93a49;--nob:#fdeaec;--hd:#123c66;--sh:0 6px 18px rgba(18,60,102,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1824;--card:#14263a;--tx:#e6eef6;--mut:#9fb4c8;--bd:#25405a;--pri:#6cb6f2;--ok:#4fd48b;--okb:#13382a;--no:#ff7b88;--nob:#43202a;--hd:#0a2038;--sh:none}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+.topbar{position:fixed;top:0;left:0;right:0;height:5px;z-index:50;background:rgba(0,0,0,.12)}
+.topbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3d98b,#5ec8ff);transition:width .4s}
+.hd{background:var(--hd);color:#fff;text-align:center;padding:22px 16px 20px;border-radius:0 0 26px 26px}
+.org{font-size:1.02rem;font-weight:700;color:#f3d98b}
+.hd h1{margin:6px auto 0;font-size:1.3rem;line-height:1.7;max-width:640px;font-weight:800}
+.wrap{max-width:760px;margin:0 auto;padding:6px 14px 36px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.card.q{border-right:6px solid var(--sc,var(--pri))}
+h2.sec{display:flex;align-items:center;gap:10px;margin:26px 0 4px;font-size:1.05rem;color:#fff;background:var(--sc,var(--pri));border-radius:14px;padding:8px 16px}
+h2.sec small{background:rgba(255,255,255,.25);border-radius:99px;padding:0 12px;font-size:.78rem;font-weight:700}
+.q h3{margin:0 0 10px;font-size:1.04rem;display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.num{flex:none;width:34px;height:34px;border-radius:12px;background:var(--sc,var(--pri));color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;margin-top:2px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:.97rem;padding:9px 16px;margin:8px 0;border:2px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--sc,var(--pri))}
+.opt.sel{border-color:var(--sc,var(--pri));background:color-mix(in srgb,var(--sc,var(--pri)) 14%,var(--bg));font-weight:700}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.blank{font:inherit;width:150px;max-width:100%;padding:3px 10px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);text-align:center;outline:0}
+.blank:focus{border-color:var(--sc,var(--pri))}
+.blank.ok{background:var(--okb);border-color:var(--ok)}.blank.no{background:var(--nob);border-color:var(--no)}
+.bl{margin:6px 0}
+.btn{font:inherit;padding:8px 24px;border:0;border-radius:14px;background:var(--sc,var(--pri));color:#fff;cursor:pointer;margin-top:8px;margin-inline-end:8px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.5;box-shadow:none}
+.btn.alt{background:transparent;color:var(--sc,var(--pri));border:2px solid var(--sc,var(--pri));box-shadow:none}
+.btn.gray{background:var(--mut)}
+.fb{margin-top:6px;font-size:.92rem}.okc{color:var(--ok);font-weight:700}.noc{color:var(--no);font-weight:700}
+.hint,.ex2{margin-top:8px;border-radius:12px;padding:6px 12px;font-size:.92rem;line-height:1.8}
+.hint{background:#fff6d6;color:#5a4300;border:1px dashed #e0a800}
+.ex2{background:var(--okb);color:var(--ok)}
+@media (prefers-color-scheme:dark){.hint{background:#3a3210;color:#ffe8a0}}
+.res{background:var(--hd);color:#fff;border:0;text-align:center}
+.res h2{margin:0 0 10px;font-size:1.15rem;color:#f3d98b}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:14px;padding:8px;background:rgba(255,255,255,.12)}
+.tile small{display:block;font-size:.8rem;opacity:.9}
+.tile b{font-size:1.8rem;line-height:1.4}
+.tile.g b{color:#6ef0a5}.tile.r b{color:#ff9aa4}
+.score{font-size:1.5rem;font-weight:800;color:#f3d98b;margin-top:10px}
+.msg{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="topbar"><i id="pb"></i></div>
+<header class="hd"><div class="org">آموزش و پرورش توکهور و هشت بندی</div><h1>آزمون علوم تجربی پایه ششم – درس ۹: سفر انرژی</h1></header>
+<main class="wrap">
+
+<div id="qs"></div>
+<section class="card res" id="res">
+<h2>📊 نتیجه</h2>
+<div class="tiles">
+<div class="tile g"><small>پاسخ درست</small><b id="rc">۰</b></div>
+<div class="tile r"><small>پاسخ غلط</small><b id="rw">۰</b></div>
+<div class="tile"><small>بدون پاسخ</small><b id="ru">۰</b></div>
+</div>
+<div class="score" id="score"></div>
+<div class="msg" id="msg"></div>
+<button class="btn gray" type="button" onclick="location.reload()">شروع دوباره</button>
+</section>
+</main>
+<script>
+const Q=[{"t": "در کاوشگریِ اهرم و وزنه، هرچه ارتفاع رها شدن وزنه از خط‌کش بیشتر باشد، قطعه‌ی پلاستیکی بیشتر به هوا پرتاب می‌شود.", "a": "درست", "w": ["نادرست"], "sec": "الف: درست یا نادرست؟", "e": "افزایش ارتفاع باعث افزایش انرژی ذخیره‌شده در جسم می‌شود و در نتیجه اثر بیشتری هنگام برخورد ایجاد می‌کند."}, {"t": "در یک اسباب‌بازی کوکی (فنردار)، هرچه بیشتر کوک شود، انرژی ذخیره‌شده در آن کمتر است.", "a": "نادرست", "w": ["درست"], "e": "کوک کردن بیشتر فنر، انرژی ذخیره‌شده را افزایش می‌دهد و باعث حرکت طولانی‌تر و سریع‌تر می‌شود."}, {"t": "کرم شب‌تاب و سفره‌ماهی نمونه‌هایی از جانداران هستند که تبدیل انرژی در بدن آن‌ها باعث تولید نور یا برق می‌شود.", "a": "درست", "w": ["نادرست"], "e": "کرم شب‌تاب نور تولید می‌کند و مارماهی و سفره‌ماهی می‌توانند برای دفاع از خود برق تولید کنند."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "یکای استاندارد اندازه‌گیری انرژی در علوم، «", "s": "» (J) است.", "ans": ["ژول"], "h": "ژول"}], "sec": "ب: جای خالی", "e": "روی بسته‌بندی مواد غذایی معمولاً انرژی بر حسب کیلوکالری نوشته می‌شود که هر کیلوکالری تقریباً ۴۰۰۰ ژول است."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "منبع اصلی بسیاری از انرژی‌هایی که در زندگی مصرف می‌کنیم، نور «", "s": "» است.", "ans": ["خورشید"], "h": "خورشید"}], "e": "انرژی خورشید در غذای گیاهان ذخیره می‌شود و در شکل‌گیری باد، ابر، باران و سوخت‌ها نقش دارد."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "وقتی آب از پشت سد سرازیر می‌شود و توربین را می‌چرخاند، دستگاه مولد برق انرژی «", "s": "» تولید می‌کند.", "ans": ["الکتریکی", "برقی"], "h": "الکتریکی"}], "e": "در این سفر انرژی، انرژی ذخیره‌شده در ارتفاع به انرژی حرکتی آب و توربین و سپس به انرژی الکتریکی تبدیل می‌شود."}, {"t": "وقتی دست‌های خود را محکم به هم مالش می‌دهیم و گرم می‌شوند، چه تبدیلی رخ داده است؟", "a": "تبدیل انرژی حرکتی به انرژی گرمایی", "w": ["تبدیل انرژی نورانی به انرژی صوتی", "تبدیل انرژی الکتریکی به انرژی شیمیایی", "تبدیل انرژی صوتی به انرژی گرمایی"], "sec": "ج: چهارگزینه‌ای", "e": "انرژی همواره می‌تواند از شکلی به شکل دیگر تبدیل شود."}, {"t": "وقتی چراغ‌قوه یا اسباب‌بازی متحرکِ باتری‌دار را روشن می‌کنیم، انرژی ذخیره‌شده در باتری به چه شکل‌هایی تبدیل می‌شود؟", "a": "انرژی نورانی، گرمایی یا حرکتی (بسته به نوع وسیله)", "w": ["فقط انرژی گرمایی در همه‌ی وسایل", "فقط انرژی صوتی در چراغ‌قوه", "هیچ تبدیلی رخ نمی‌دهد"], "e": "باتری‌ها بر اساس کاربرد به شکل‌ها و اندازه‌های مختلف ساخته می‌شوند و انرژی را ذخیره می‌کنند."}, {"t": "در آزمایش فنر و وزنه، وقتی وزنه را بیشتر به پایین بکشیم و رها کنیم، چه تغییری رخ می‌دهد؟", "a": "انرژی ذخیره‌شده بیشتر می‌شود و وزنه به ارتفاع بالاتری می‌رود", "w": ["فنر کاملاً از کار می‌افتد", "وزنه اصلاً بالا نمی‌رود", "انرژی ذخیره‌شده صفر می‌شود"], "e": "کشیدن یا فشرده کردن فنر، انرژی ذخیره‌شده در آن را افزایش می‌دهد."}, {"t": "در کدام فعالیت در مدت یک ساعت، انرژی بیشتری مصرف می‌شود؟", "a": "مسابقه‌ی دو (حدود ۲۸۰۰ کیلوژول)", "w": ["پیاده‌روی آرام (حدود ۶۵۰ کیلوژول)", "نشستن بی‌حرکت", "هر دو دقیقاً مساوی‌اند"], "e": "شدت فعالیت بدنی بر میزان انرژی مصرفی بدن اثر مستقیم دارد."}];
+
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const D="۰۱۲۳۴۵۶۷۸۹",AD="٠١٢٣٤٥٦٧٨٩";
+const norm=s=>String(s).replace(/[۰-۹]/g,d=>D.indexOf(d)).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٬,]/g,"").replace(/[‌\sً-ْ⁦-⁩]/g,"").replace(/[−–‐‑]/g,"-").replace(/منفی/g,"-").replace(/^\+/,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[.،]/g,"").replace(/[×*·]/g,"").replace(/÷/g,"/").toLowerCase();
+const $=id=>document.getElementById(id);
+let C=0,W=0,TOTAL=0;
+Q.forEach(q=>TOTAL+=q.blanks?q.blanks.length:1);
+const box=$("qs");
+function upd(){
+ $("pb").style.width=((C+W)/TOTAL*100)+"%";
+ $("rc").textContent=fa(C);$("rw").textContent=fa(W);$("ru").textContent=fa(TOTAL-C-W);
+ if(C+W===TOTAL){
+  const sc=(C/TOTAL*20).toFixed(2).replace(/\.?0+$/,"");
+  $("score").textContent="امتیاز: "+fa(sc)+" از ۲۰";
+  $("msg").textContent=C/TOTAL>=.85?"🌟 آفرین!":C/TOTAL>=.5?"👍 خوب بود!":"💪 دوباره تلاش کن!";
+  $("res").scrollIntoView({behavior:"smooth"});
+ }
+}
+const COL=["#e4572e","#1c9a9f","#7a5cc9","#3f9e4d"];let si=-1;
+Q.forEach((q,i)=>{
+ if(q.sec){si++;const h=document.createElement("h2");h.className="sec";h.style.setProperty("--sc",COL[si%4]);const pr=q.sec.split(":");h.innerHTML=pr.length>1?"<small>"+pr[0]+"</small><span>"+pr.slice(1).join(":").trim()+"</span>":"<span>"+q.sec+"</span>";box.appendChild(h)}
+ const d=document.createElement("div");d.className="card q";d.style.setProperty("--sc",COL[Math.max(si,0)%4]);
+ d.innerHTML='<h3><span class="num">'+fa(i+1)+'</span><span>'+q.t+'</span></h3>';
+ const fb=document.createElement("div");fb.className="fb";
+ const btn=document.createElement("button");btn.className="btn";btn.type="button";btn.textContent="بررسی";
+ const done=()=>{btn.disabled=true;if(q.e){const x=document.createElement("div");x.className="ex2";x.innerHTML="💡 "+q.e;d.appendChild(x)}upd()};
+ if(q.blanks){
+  q.blanks.forEach((b,j)=>{
+   const p=document.createElement("div");p.className="bl";
+   p.innerHTML=(b.p||"")+' <input class="blank" id="b'+j+'" autocomplete="off"> '+(b.s||"");
+   d.appendChild(p);
+  });
+  btn.onclick=()=>{
+   if(q.blanks.some((b,j)=>!norm(d.querySelector("#b"+j).value))){fb.textContent="لطفاً همه‌ی جاهای خالی را پر کنید.";return}
+   const bad=[];
+   q.blanks.forEach((b,j)=>{
+    const inp=d.querySelector("#b"+j),ok=b.ans.map(norm).includes(norm(inp.value));
+    inp.disabled=true;inp.className="blank "+(ok?"ok":"no");
+    if(ok)C++;else{W++;bad.push((b.p?b.p+" ":"")+(b.o||[b.h]).join("، "))}
+   });
+   fb.innerHTML=bad.length?'<span class="noc">❌ پاسخ نادرست است. پاسخ درست: '+bad.join(" | ")+'</span>':'<span class="okc">✅ آفرین، پاسخ درست است!</span>';
+   done();
+  };
+  d.addEventListener("keydown",e=>{if(e.key==="Enter"&&!btn.disabled)btn.click()});
+ }else{
+  let opts=[{t:q.a,ok:1},...q.w.map(t=>({t,ok:0}))];
+  if(q.a==="درست"||q.a==="نادرست")opts.sort((x,y)=>x.t==="درست"?-1:1);else opts.sort(()=>Math.random()-.5);
+  let sel=-1;const bs=[];
+  opts.forEach((o,k)=>{
+   const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=o.t;
+   b.onclick=()=>{sel=k;bs.forEach((x,n)=>x.classList.toggle("sel",n===k))};
+   bs.push(b);d.appendChild(b);
+  });
+  btn.onclick=()=>{
+   if(sel<0){fb.textContent="یک گزینه را انتخاب کن.";return}
+   bs.forEach((x,k)=>{x.disabled=true;x.classList.remove("sel");if(opts[k].ok)x.classList.add("ok")});
+   if(opts[sel].ok){C++;fb.innerHTML='<span class="okc">✅ آفرین، پاسخ درست است!</span>'}
+   else{W++;bs[sel].classList.add("no");fb.innerHTML='<span class="noc">❌ پاسخ نادرست است. پاسخ درست با رنگ سبز مشخص شد.</span>'}
+   done();
+  };
+ }
+ d.append(btn,fb);
+ box.appendChild(d);
+});
+upd();
+</script>
+</body>
+</html>

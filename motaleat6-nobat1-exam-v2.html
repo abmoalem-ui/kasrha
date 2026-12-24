@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمون نوبت اول مطالعات اجتماعی پایه ششم (سری دوم – درس‌های ۱ تا ۱۰)</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--card:#fff;--tx:#12304a;--mut:#5a7086;--bd:#d3e0ee;--pri:#1f6fb5;--ok:#12a05c;--okb:#e2f7ec;--no:#d93a49;--nob:#fdeaec;--hd:#123c66;--sh:0 6px 18px rgba(18,60,102,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1824;--card:#14263a;--tx:#e6eef6;--mut:#9fb4c8;--bd:#25405a;--pri:#6cb6f2;--ok:#4fd48b;--okb:#13382a;--no:#ff7b88;--nob:#43202a;--hd:#0a2038;--sh:none}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+.topbar{position:fixed;top:0;left:0;right:0;height:5px;z-index:50;background:rgba(0,0,0,.12)}
+.topbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3d98b,#5ec8ff);transition:width .4s}
+.hd{background:var(--hd);color:#fff;text-align:center;padding:22px 16px 20px;border-radius:0 0 26px 26px}
+.org{font-size:1.02rem;font-weight:700;color:#f3d98b}
+.hd h1{margin:6px auto 0;font-size:1.3rem;line-height:1.7;max-width:640px;font-weight:800}
+.wrap{max-width:760px;margin:0 auto;padding:6px 14px 36px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.card.q{border-right:6px solid var(--sc,var(--pri))}
+h2.sec{display:flex;align-items:center;gap:10px;margin:26px 0 4px;font-size:1.05rem;color:#fff;background:var(--sc,var(--pri));border-radius:14px;padding:8px 16px}
+h2.sec small{background:rgba(255,255,255,.25);border-radius:99px;padding:0 12px;font-size:.78rem;font-weight:700}
+.q h3{margin:0 0 10px;font-size:1.04rem;display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.num{flex:none;width:34px;height:34px;border-radius:12px;background:var(--sc,var(--pri));color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;margin-top:2px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:.97rem;padding:9px 16px;margin:8px 0;border:2px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--sc,var(--pri))}
+.opt.sel{border-color:var(--sc,var(--pri));background:color-mix(in srgb,var(--sc,var(--pri)) 14%,var(--bg));font-weight:700}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.blank{font:inherit;width:150px;max-width:100%;padding:3px 10px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);text-align:center;outline:0}
+.blank:focus{border-color:var(--sc,var(--pri))}
+.blank.ok{background:var(--okb);border-color:var(--ok)}.blank.no{background:var(--nob);border-color:var(--no)}
+.bl{margin:6px 0}
+.btn{font:inherit;padding:8px 24px;border:0;border-radius:14px;background:var(--sc,var(--pri));color:#fff;cursor:pointer;margin-top:8px;margin-inline-end:8px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.5;box-shadow:none}
+.btn.alt{background:transparent;color:var(--sc,var(--pri));border:2px solid var(--sc,var(--pri));box-shadow:none}
+.btn.gray{background:var(--mut)}
+.fb{margin-top:6px;font-size:.92rem}.okc{color:var(--ok);font-weight:700}.noc{color:var(--no);font-weight:700}
+.hint,.ex2{margin-top:8px;border-radius:12px;padding:6px 12px;font-size:.92rem;line-height:1.8}
+.hint{background:#fff6d6;color:#5a4300;border:1px dashed #e0a800}
+.ex2{background:var(--okb);color:var(--ok)}
+@media (prefers-color-scheme:dark){.hint{background:#3a3210;color:#ffe8a0}}
+.res{background:var(--hd);color:#fff;border:0;text-align:center}
+.res h2{margin:0 0 10px;font-size:1.15rem;color:#f3d98b}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:14px;padding:8px;background:rgba(255,255,255,.12)}
+.tile small{display:block;font-size:.8rem;opacity:.9}
+.tile b{font-size:1.8rem;line-height:1.4}
+.tile.g b{color:#6ef0a5}.tile.r b{color:#ff9aa4}
+.score{font-size:1.5rem;font-weight:800;color:#f3d98b;margin-top:10px}
+.msg{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="topbar"><i id="pb"></i></div>
+<header class="hd"><div class="org">آموزش و پرورش توکهور و هشت بندی</div><h1>آزمون نوبت اول مطالعات اجتماعی پایه ششم (درس‌های ۱ تا ۱۰)</h1></header>
+<main class="wrap">
+
+<div id="qs"></div>
+<section class="card res" id="res">
+<h2>📊 نتیجه</h2>
+<div class="tiles">
+<div class="tile g"><small>پاسخ درست</small><b id="rc">۰</b></div>
+<div class="tile r"><small>پاسخ غلط</small><b id="rw">۰</b></div>
+<div class="tile"><small>بدون پاسخ</small><b id="ru">۰</b></div>
+</div>
+<div class="score" id="score"></div>
+<div class="msg" id="msg"></div>
+<button class="btn gray" type="button" onclick="location.reload()">شروع دوباره</button>
+</section>
+</main>
+<script>
+const Q=[{"t": "«همنشین تو از تو به باید / تا تو را عقل و دین بیفزاید» این شعر از کیست؟", "a": "سعدی", "w": ["فردوسی", "مولوی", "حافظ"], "sec": "الف: چه کسی گفت؟ / اثر کیست؟", "e": "این بیت معروف از سعدی درباره‌ی اهمیت انتخاب دوست خوب و هم‌نشین صالح است."}, {"t": "«با نیکان همدلی و رفاقت کن تا از آنان باشی و از بدان جدا شو تا از آنان نباشی.» سخن کدام پیشوای دینی است؟", "a": "حضرت علی (ع)", "w": ["پیامبر اکرم (ص)", "امام جعفر صادق (ع)", "امام محمد باقر (ع)"], "e": "حضرت علی (ع) این سفارش ارزشمند را در نامه‌ی خود به فرزندشان امام حسن (ع) فرموده‌اند."}, {"t": "کتاب «التفهیم» در ستاره‌شناسی و ریاضیات نوشته‌ی کدام دانشمند ایرانی است؟", "a": "ابوریحان بیرونی", "w": ["ابوعلی سینا", "زکریای رازی", "خواجه نظام‌الملک"], "e": "ابوریحان بیرونی دانشمند بزرگ ایرانی بود که در نجوم، ریاضی، تاریخ و جغرافیا مهارت داشت."}, {"t": "«کشاورزی و درختکاری کنید؛ به خدا قسم هیچ کاری برای مردم حلال‌تر و پاکیزه‌تر از آن نیست.» این سخن از کیست؟", "a": "امام جعفر صادق (ع)", "w": ["حضرت علی (ع)", "پیامبر اکرم (ص)", "امام رضا (ع)"], "e": "در آموزه‌های اسلامی به اهمیت کار و تلاش در کشاورزی و تولید غذای حلال بسیار سفارش شده است."}, {"t": "وابستگی زیاد از حد به دوست (دوستی افراطی) باعث تقویت آرامش روانی انسان می‌شود.", "a": "نادرست", "w": ["درست"], "sec": "ب: درست یا نادرست؟", "e": "هر دوستی حد و مرزی دارد و وابستگی افراطی به دوست، آرامش روانی افراد را بر هم می‌زند."}, {"t": "در کشور ما ایران، چون هوا آفتابی است، میوه‌ها و سبزیجات آن نسبت به بسیاری از کشورها خوش‌عطرتر و خوشمزه‌تر هستند.", "a": "درست", "w": ["نادرست"], "e": "تنوع آب‌وهوا و روزهای آفتابی فراوان در ایران باعث طعم و عطر عالی محصولات کشاورزی کشور ما شده است."}, {"t": "دانشگاه جندی‌شاپور در اهواز نخستین بیمارستان و مدرسه‌ی پزشکی شناخته‌شده‌ای است که از آن اطلاعی در دست داریم.", "a": "درست", "w": ["نادرست"], "e": "دانشگاه جندی‌شاپور در زمان ساسانیان تأسیس شد و تا سیصد سال پس از ورود اسلام به ایران نیز فعال بود."}, {"t": "یک کیلوگرم اورانیوم معادل سوختن ۱۲۰ بشکه نفت انرژی تولید می‌کند.", "a": "نادرست", "w": ["درست"], "e": "یک کیلوگرم اورانیوم معادل سوختن ۱۲۰۰۰ بشکه نفت انرژی تولید می‌کند!"}, {"t": "تجارت و بازرگانی در سرزمین‌های اسلامی هم از طریق راه‌های خشکی و هم راه‌های دریایی رونق داشت.", "a": "درست", "w": ["نادرست"], "e": "بازرگانان در سفرهای خود علاوه بر جابه‌جایی کالا، علوم و فنون را نیز از جایی به جای دیگر منتقل می‌کردند."}, {"t": "سیب‌زمینی گیاهی گرمسیری است یا سردسیری؟", "a": "سردسیری", "w": ["گرمسیری"], "sec": "ج: دوگزینه‌ایِ مقایسه‌ای", "e": "خرما گیاهی گرمسیری است اما سیب‌زمینی گیاهی سردسیری است."}, {"t": "نفت خام پس از استخراج، چگونه به پالایشگاه منتقل می‌شود؟", "a": "از طریق خطوط لوله", "w": ["با کشتی‌های بادبانی"], "e": "کارکنان شرکت خطوط لوله و مخابرات نفت ایران، نفت خام را با لوله به پالایشگاه‌ها و سپس فراورده‌ها را به سراسر کشور می‌رسانند."}, {"t": "در دوره ی اسلامی، کدام دو دانشمند در ریاضیات شهرت بیشتری داشتند؟", "a": "خوارزمی و خیام", "w": ["رازی و جابر بن حیان"], "e": "خوارزمی و خیام از ریاضی‌دان‌های معروف ایرانی بودند؛ رازی و جابر بن حیان در شیمی شهرت داشتند."}, {"t": "مبدأ تاریخ ما مسلمانان، کدام واقعه است؟", "a": "هجرت پیامبر اکرم (ص) از مکه به مدینه", "w": ["تأسیس مدارس نظامیه در نیشابور"], "e": "خط زمان هجری از سال هجرت حضرت محمد (ص) از مکه به مدینه آغاز می‌شود."}, {"t": "برای حفظ محیط زیست، کدام نوع تولید برق پاک‌تر و مناسب‌تر است؟", "a": "برق آبی", "w": ["برق حرارتی"], "e": "در برق حرارتی میلیون‌ها بشکه نفت و گاز سوزانده می‌شود و هوا را آلوده می‌کند، اما برق آبی آلودگی ندارد."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "در کنار غلات، دو گروه مهم دیگر از گیاهان زراعی، حبوبات و محصولات «", "s": "» هستند.", "ans": ["جالیزی"], "h": "جالیزی"}], "sec": "د: جای خالی", "e": "محصولاتی مانند گوجه، خیار، هندوانه و بادمجان جزء محصولات جالیزی به شمار می‌آیند."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "برای تبدیل کردن آب دریا به آب شیرین و ساخت رادیوداروها از فناوری «", "s": "» استفاده می‌شود.", "ans": ["هسته ای", "هسته‌ای", "اتمی"], "h": "هسته‌ای"}], "e": "تولید برق مهم‌ترین کاربرد انرژی هسته‌ای است اما در پزشکی و شیرین کردن آب دریا نیز کاربرد دارد."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "مسلمانان در دریاها با توجه به جهت ستاره‌ی «", "s": "» مسیر خود را پیدا می‌کردند.", "ans": ["قطبی"], "h": "قطبی"}], "e": "ستاره‌ی قطبی راهنمای کشتیرانان مسلمان در اقیانوس‌ها و دریاها بود."}, {"t": "جمله را کامل کن.", "blanks": [{"p": "به محل تحقیق و پژوهش درباره‌ی ستارگان در شهرهایی چون مراغه، ری و اصفهان، «", "s": "» می‌گفتند.", "ans": ["رصدخانه"], "h": "رصدخانه"}], "e": "بغداد، اصفهان، مراغه و ری از شهرهای مهمی بودند که رصدخانه داشتند."}, {"t": "داوود می‌شنود که سعید پشت سر او حرف زده است و همان لحظه با عصبانیت اسم سعید را از تیم مسابقه خط می‌زند. اشتباه داوود در کدام مرحله از تصمیم‌گیری بوده است؟", "a": "خوب فکر نکردن و پرس‌وجو نکردن قبل از تصمیم‌گیری", "w": ["مشورت با افراد بزرگ‌تر", "انتخاب دوستان صمیمی", "نداشتن زمان کافی"], "sec": "ه: سناریومحور و تحلیلی", "e": "تصمیمات ناگهانی و با عصبانیت معمولاً زیان‌بار هستند؛ بهتر است ابتدا با آرامش پرس‌وجو کنیم و حقیقت را بفهمیم."}, {"t": "اگر کشاورز بخواهد محصول گوجه و سبزی خود را در فصل زمستان هم تولید کند و در مصرف آب نیز صرفه‌جویی نماید، کدام روش را باید انتخاب کند؟", "a": "کشت گلخانه‌ای", "w": ["کشت سنتی در دشت‌های باز", "صبر کردن تا تابستان سال بعد", "استفاده از خاک نمکی"], "e": "در گلخانه می‌توان دما، نور و رطوبت را تنظیم کرد و با آب بسیار کمتر در تمام فصول محصول برداشت نمود."}, {"t": "زکریای رازی از سال ۲۵۱ تا ۳۱۳ هجری زندگی می‌کرد. او در کدام بازه‌ی زمانی می‌زیست؟", "a": "نیمه‌ی دوم قرن سوم تا نیمه‌ی اول قرن چهارم هجری", "w": ["نیمه‌ی اول قرن سوم تا نیمه‌ی دوم قرن چهارم", "نیمه‌ی دوم قرن دوم تا نیمه‌ی اول قرن سوم", "نیمه‌ی اول قرن چهارم تا نیمه‌ی اول قرن پنجم"], "e": "سال ۲۵۱ در نیمه‌ی دوم قرن سوم (۲۵۱ تا ۳۰۰) و سال ۳۱۳ در نیمه‌ی اول قرن چهارم (۳۰۱ تا ۳۵۰) است."}, {"t": "دوستان جواد می‌خواهند ترقه بازی کنند و با گفتن جملاتی مثل «ترسو!» و «با تو دوست نیستیم!» او را تحت فشار می‌گذارند. بهترین واکنش جواد چیست؟", "a": "تحت تأثیر فشارهای روانی قرار نگیرد و بر تصمیم درست خود پایبند بماند", "w": ["برای از دست ندادن دوستانش همراه آن‌ها ترقه بخرد", "به خاطر خجالت کشیدن هیچ پاسخی ندهد"], "e": "در تصمیم‌گیری درست نباید تحت تأثیر اصرار و فشار روانی دوستان برای انجام کارهای خطرساز قرار گرفت."}];
+
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const D="۰۱۲۳۴۵۶۷۸۹",AD="٠١٢٣٤٥٦٧٨٩";
+const norm=s=>String(s).replace(/[۰-۹]/g,d=>D.indexOf(d)).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٬,]/g,"").replace(/[\u200c\s\u064b-\u0652\u2066-\u2069]/g,"").replace(/[\u2212\u2013\u2010\u2011]/g,"-").replace(/منفی/g,"-").replace(/^\+/,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[.،]/g,"").replace(/[×*·]/g,"").replace(/÷/g,"/").toLowerCase();
+const $=id=>document.getElementById(id);
+let C=0,W=0,TOTAL=0;
+Q.forEach(q=>TOTAL+=q.blanks?q.blanks.length:1);
+const box=$("qs");
+function upd(){
+ $("pb").style.width=((C+W)/TOTAL*100)+"%";
+ $("rc").textContent=fa(C);$("rw").textContent=fa(W);$("ru").textContent=fa(TOTAL-C-W);
+ if(C+W===TOTAL){
+  const sc=(C/TOTAL*20).toFixed(2).replace(/\.?0+$/,"");
+  $("score").textContent="امتیاز: "+fa(sc)+" از ۲۰";
+  $("msg").textContent=C/TOTAL>=.85?"🌟 آفرین!":C/TOTAL>=.5?"👍 خوب بود!":"💪 دوباره تلاش کن!";
+  $("res").scrollIntoView({behavior:"smooth"});
+ }
+}
+const COL=["#e4572e","#1c9a9f","#7a5cc9","#3f9e4d"];let si=-1;
+Q.forEach((q,i)=>{
+ if(q.sec){si++;const h=document.createElement("h2");h.className="sec";h.style.setProperty("--sc",COL[si%4]);const pr=q.sec.split(":");h.innerHTML=pr.length>1?"<small>"+pr[0]+"</small><span>"+pr.slice(1).join(":").trim()+"</span>":"<span>"+q.sec+"</span>";box.appendChild(h)}
+ const d=document.createElement("div");d.className="card q";d.style.setProperty("--sc",COL[Math.max(si,0)%4]);
+ d.innerHTML='<h3><span class="num">'+fa(i+1)+'</span><span>'+q.t+'</span></h3>';
+ const fb=document.createElement("div");fb.className="fb";
+ const btn=document.createElement("button");btn.className="btn";btn.type="button";btn.textContent="بررسی";
+ const done=()=>{btn.disabled=true;if(q.e){const x=document.createElement("div");x.className="ex2";x.innerHTML="💡 "+q.e;d.appendChild(x)}upd()};
+ if(q.blanks){
+  q.blanks.forEach((b,j)=>{
+   const p=document.createElement("div");p.className="bl";
+   p.innerHTML=(b.p||"")+' <input class="blank" id="b'+j+'" autocomplete="off"> '+(b.s||"");
+   d.appendChild(p);
+  });
+  btn.onclick=()=>{
+   if(q.blanks.some((b,j)=>!norm(d.querySelector("#b"+j).value))){fb.textContent="لطفاً همه‌ی جاهای خالی را پر کنید.";return}
+   const bad=[];
+   q.blanks.forEach((b,j)=>{
+    const inp=d.querySelector("#b"+j),ok=b.ans.map(norm).includes(norm(inp.value));
+    inp.disabled=true;inp.className="blank "+(ok?"ok":"no");
+    if(ok)C++;else{W++;bad.push((b.p?b.p+" ":"")+(b.o||[b.h]).join("، "))}
+   });
+   fb.innerHTML=bad.length?'<span class="noc">❌ پاسخ نادرست است. پاسخ درست: '+bad.join(" | ")+'</span>':'<span class="okc">✅ آفرین، پاسخ درست است!</span>';
+   done();
+  };
+  d.addEventListener("keydown",e=>{if(e.key==="Enter"&&!btn.disabled)btn.click()});
+ }else{
+  let opts=[{t:q.a,ok:1},...q.w.map(t=>({t,ok:0}))];
+  if(q.a==="درست"||q.a==="نادرست")opts.sort((x,y)=>x.t==="درست"?-1:1);else opts.sort(()=>Math.random()-.5);
+  let sel=-1;const bs=[];
+  opts.forEach((o,k)=>{
+   const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=o.t;
+   b.onclick=()=>{sel=k;bs.forEach((x,n)=>x.classList.toggle("sel",n===k))};
+   bs.push(b);d.appendChild(b);
+  });
+  btn.onclick=()=>{
+   if(sel<0){fb.textContent="یک گزینه را انتخاب کن.";return}
+   bs.forEach((x,k)=>{x.disabled=true;x.classList.remove("sel");if(opts[k].ok)x.classList.add("ok")});
+   if(opts[sel].ok){C++;fb.innerHTML='<span class="okc">✅ آفرین، پاسخ درست است!</span>'}
+   else{W++;bs[sel].classList.add("no");fb.innerHTML='<span class="noc">❌ پاسخ نادرست است. پاسخ درست با رنگ سبز مشخص شد.</span>'}
+   done();
+  };
+ }
+ d.append(btn,fb);
+ box.appendChild(d);
+});
+upd();
+</script>
+</body>
+</html>
