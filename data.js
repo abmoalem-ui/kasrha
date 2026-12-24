@@ -178,6 +178,9 @@ const SUBJECTS = [
       ]},
     ],
     items: [
+      { lesson: "1", type: "tamrin", title: "شهاب‌سنگ و روش علمی", href: "olum-dars1-shahabsang.html" },
+      { lesson: "2", type: "tamrin", title: "آزمون: مواد طبیعی و مصنوعی، از درخت تا کاغذ", href: "olum-dars2-azmoon.html" },
+      { lesson: "2", type: "film", title: "موشن‌گرافی: از درخت تا کاغذ", href: "olum-dars2-motion.html" },
     ]
   },
 
@@ -342,6 +345,10 @@ const SUBJECTS = [
       ]},
     ],
     items: [
+      { lesson: "1", type: "tamrin", title: "آزمون: مؤمن واقعی کیست؟ و علائم وقف", href: "quran-dars1-azmoon.html" },
+      { lesson: "2", type: "tamrin", title: "آزمون: ایمان به غیب، نماز، انفاق و وفای به عهد", href: "quran-dars2-azmoon.html" },
+      { lesson: "2", type: "tamrin", title: "آزمون جلسهٔ دوم: معنی کلمات و ترجمهٔ آیات", href: "quran-dars2-jalase2.html" },
+      { lesson: "y1", type: "tamrin", title: "حروف ناخوانا در قرآن", href: "quran-yadavari1-harf-nakhana.html" },
     ]
   },
 ];
