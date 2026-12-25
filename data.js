@@ -96,6 +96,14 @@ const SUBJECTS = [
       { lesson: "1-5", type: "tamrin", title: "آزمون کلی دوم ریاضی", href: "riazi-fasl1-dovom.html" },
       // ── فصل ۲ – درس ۱: جمع و تفریق کسرها
       { lesson: "2-1", type: "tamrin", title: "آزمون جمع و تفریق کسرها", href: "riazi-jam-tafriq-kasr.html" },
+      // ── فصل ۳: اعداد اعشاری
+      { lesson: "3-1", type: "tamrin", title: "آزمون اعداد اعشاری (صفحات ۴۴ تا ۴۷)", href: "riazi6-fasl3-ashari-marhale-v7.html" },
+      { lesson: "3-2", type: "tamrin", title: "آزمون اول ضرب و تقسیم اعشاری (صفحات ۴۸ تا ۵۱)", href: "riazi6-fasl3-zarb-taghsim-ashari.html" },
+      { lesson: "3-2", type: "tamrin", title: "آزمون دوم ضرب و تقسیم اعشاری (صفحات ۴۸ تا ۵۱)", href: "riazi6-fasl3-zarb-taghsim-ashari-2.html" },
+      { lesson: "3-3", type: "tamrin", title: "آزمون اول تقسیم اعشاری بر طبیعی (صفحات ۵۲ تا ۵۵)", href: "riazi6-fasl3-taghsim-ashari-bar-tabiee-1.html" },
+      { lesson: "3-3", type: "tamrin", title: "آزمون دوم تقسیم اعشاری بر طبیعی (صفحات ۵۲ تا ۵۵)", href: "riazi6-fasl3-taghsim-ashari-bar-tabiee-2.html" },
+      { lesson: "3-4", type: "tamrin", title: "آزمون اول تقسیم بر عدد اعشاری (صفحات ۵۶ تا ۵۹)", href: "riazi6-fasl3-taghsim-bar-ashari-1.html" },
+      { lesson: "3-4", type: "tamrin", title: "آزمون دوم تقسیم بر عدد اعشاری (صفحات ۵۶ تا ۵۹)", href: "riazi6-fasl3-taghsim-bar-ashari-2.html" },
       // ── سایر
       { type: "tamrin", title: "آزمون جامع ریاضی (عدد، بخش‌پذیری، صحیح، کسر)", href: "riazi-azmoon-jame.html" },
     ]
@@ -375,6 +383,19 @@ const SUBJECTS = [
       { lesson: "2", type: "tamrin", title: "آزمون: ایمان به غیب، نماز، انفاق و وفای به عهد", href: "quran-dars2-azmoon.html" },
       { lesson: "2", type: "tamrin", title: "آزمون جلسهٔ دوم: معنی کلمات و ترجمهٔ آیات", href: "quran-dars2-jalase2.html" },
       { lesson: "y1", type: "tamrin", title: "حروف ناخوانا در قرآن", href: "quran-yadavari1-harf-nakhana.html" },
+      { lesson: "1", type: "tamrin", title: "آزمون معنی کلمات صفحه ۵", href: "quran-safhe5-maani-kalamat.html" },
+      { lesson: "2", type: "tamrin", title: "آزمون جلسه دوم، صفحه ۱۰", href: "quran-safhe10-jalase2.html" },
+      { lesson: "3", type: "tamrin", title: "آزمون معنی کلمات صفحه ۱۵", href: "quran-safhe15-kar-dar-kelas.html" },
+      { lesson: "4", type: "tamrin", title: "آزمون معنی کلمات صفحه ۲۰", href: "quran-safhe20-kar-dar-kelas.html" },
+      { lesson: "5", type: "tamrin", title: "آزمون معنی کلمات صفحه ۲۵", href: "quran-safhe25-kar-dar-kelas.html" },
+      { lesson: "6", type: "tamrin", title: "آزمون معنی کلمات صفحه ۳۲", href: "quran-safhe32-kar-dar-kelas.html" },
+      { lesson: "7", type: "tamrin", title: "آزمون معنی کلمات صفحه ۳۷", href: "quran-safhe37-kar-dar-kelas.html" },
+      { lesson: "8", type: "tamrin", title: "آزمون معنی کلمات صفحه ۴۲", href: "quran-safhe42-kar-dar-kelas.html" },
+      { lesson: "9", type: "tamrin", title: "آزمون معنی کلمات صفحه ۴۷", href: "quran-safhe47-kar-dar-kelas.html" },
+      { lesson: "10", type: "tamrin", title: "آزمون معنی کلمات صفحه ۵۲", href: "quran-safhe52-kar-dar-kelas.html" },
+      { lesson: "11", type: "tamrin", title: "آزمون معنی کلمات صفحه ۶۳", href: "quran-safhe63-kar-dar-kelas.html" },
+      { lesson: "12", type: "tamrin", title: "آزمون معنی کلمات صفحه ۶۸", href: "quran-safhe68-kar-dar-kelas.html" },
+      { lesson: "13", type: "tamrin", title: "آزمون معنی کلمات صفحه ۷۳", href: "quran-safhe73-kar-dar-kelas.html" },
     ]
   },
 ];
